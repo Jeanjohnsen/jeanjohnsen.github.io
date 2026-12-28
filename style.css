@@ -198,6 +198,7 @@ img {
     z-index: 1;
     width: 100%;
     padding: calc(var(--header-offset) + 1.5rem) 0 5rem;
+    overflow-x: clip;
 }
 
 .section-panel {
@@ -303,7 +304,7 @@ img {
 
 .tag {
     font-family: var(--mono);
-    font-size: clamp(0.58rem, 0.9vw, 0.72rem);
+    font-size: 0.75rem;
     color: var(--cyan);
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -380,6 +381,14 @@ li {
 .s5 { transition-delay: 0.45s !important; }
 .s6 { transition-delay: 0.55s !important; }
 
+.hero-role {
+    font-family: var(--display);
+    font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--white);
+}
+
 .divider {
     height: 1px;
     width: min(260px, 100%);
@@ -404,7 +413,7 @@ li {
     background: rgba(0, 255, 204, 0.08);
     color: var(--cyan);
     font-family: var(--mono);
-    font-size: clamp(0.58rem, 0.8vw, 0.7rem);
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -519,7 +528,7 @@ li {
 
 .visual-card figcaption {
     font-family: var(--mono);
-    font-size: clamp(0.6rem, 0.9vw, 0.72rem);
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
@@ -555,7 +564,7 @@ li {
     background: var(--card-bg);
     color: var(--white);
     font-family: var(--mono);
-    font-size: clamp(0.63rem, 0.92vw, 0.76rem);
+    font-size: 0.76rem;
 }
 
 .flow-arrow {
@@ -740,11 +749,32 @@ li {
 
 @media (max-width: 640px) {
     :root {
-        --header-offset: 158px;
+        --header-offset: 84px;
+    }
+
+    .site-header-inner {
+        padding: 0.3rem 0.4rem;
+        border-radius: 24px;
+    }
+
+    .brand-link {
+        display: none;
+    }
+
+    .site-menu {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0;
+        padding-bottom: 0;
+        overflow: visible;
     }
 
     .page-shell {
         padding-top: calc(var(--header-offset) + 1rem);
+    }
+
+    .sports-shell {
+        padding-top: calc(var(--header-offset) + 3rem);
     }
 
     .section-panel {
@@ -776,6 +806,16 @@ li {
     .site-link {
         min-height: 42px;
         padding-inline: 0.85rem;
+    }
+
+    .site-link {
+        padding-inline: 0.3rem;
+        font-size: 0.72rem;
+        letter-spacing: 0;
+    }
+
+    .site-link.cta {
+        padding-inline: 0.8rem;
     }
 
     .floating-home-link {

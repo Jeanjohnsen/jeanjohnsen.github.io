@@ -127,7 +127,7 @@ function initSectionNav() {
             },
             {
                 rootMargin: "-22% 0px -52% 0px",
-                threshold: [0.15, 0.3, 0.5, 0.75],
+                threshold: [0, 0.15, 0.3, 0.5, 0.75],
             }
         );
 
