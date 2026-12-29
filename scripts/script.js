@@ -5,7 +5,128 @@ document.addEventListener("DOMContentLoaded", () => {
     initScrollProgress();
     initReveal(reduceMotion);
     initSectionNav();
+    initSignal(reduceMotion);
 });
+
+function initSignal(reduceMotion) {
+    const signal = document.getElementById("signal");
+    if (!signal) {
+        return;
+    }
+
+    const trace = signal.querySelector(".signal-trace");
+    const setpoint = signal.querySelector(".signal-setpoint");
+    const dot = signal.querySelector(".signal-dot");
+    const label = signal.querySelector(".signal-label");
+    const gradient = signal.querySelector("linearGradient");
+    const segments = 900;
+    const introDuration = 2400;
+    const flowDuration = 2800;
+    const flowCycles = 4;
+    const travelDuration = 1700;
+    const tailLength = 0.4;
+    let progress = 1;
+    let transients = [];
+    let flow = { from: 0, to: 0, start: -flowDuration };
+    let animationFrame = 0;
+
+    const getFlow = (now) => {
+        const elapsed = Math.min(1, Math.max(0, (now - flow.start) / flowDuration));
+        return flow.from + (flow.to - flow.from) * (1 - (1 - elapsed) ** 3);
+    };
+
+    // A switching transient: a steep front followed by fast, decaying ringing and noise.
+    const getTransient = (t, { origin, start, strength }, now) => {
+        const behind = origin + (now - start) / travelDuration - t;
+        if (t < origin || behind < 0 || behind > tailLength) {
+            return 0;
+        }
+        const envelope = strength * Math.exp(-behind / 0.06) * (1 - 0.6 * t);
+        const noise = (Math.random() - 0.5) * 0.5;
+        return envelope * (Math.cos((2 * Math.PI * behind) / 0.018) + noise);
+    };
+
+    const draw = (now = performance.now()) => {
+        const width = signal.clientWidth;
+        const height = signal.clientHeight;
+        const middle = height * 0.44;
+        const end = width - Math.max(20, (width - 1120) / 2);
+        const cycles = width < 760 ? 6 : 10;
+        const phase = getFlow(now);
+        const lastPoint = Math.round(segments * progress);
+        const points = [];
+
+        for (let i = 0; i <= lastPoint; i += 1) {
+            const t = i / segments;
+            let level = 0.42 * Math.exp(-4.4 * t) * Math.cos(2 * Math.PI * (cycles * t - phase));
+            transients.forEach((transient) => {
+                level += getTransient(t, transient, now);
+            });
+            // Fade out at the end so the signal always meets the dot on the setpoint.
+            level = Math.max(-0.46, Math.min(0.46, level)) * Math.min(1, (1 - t) / 0.08);
+            points.push(`${(t * end).toFixed(1)} ${(middle - height * level).toFixed(1)}`);
+        }
+
+        trace.setAttribute("d", `M${points.join("L")}`);
+        gradient.setAttribute("x2", end);
+        dot.setAttribute("cx", (lastPoint / segments) * end);
+        dot.setAttribute("cy", middle);
+        setpoint.setAttribute("x2", width);
+        setpoint.setAttribute("y1", middle);
+        setpoint.setAttribute("y2", middle);
+        label.style.left = `${end + 7}px`;
+        label.style.top = `${middle}px`;
+        label.style.opacity = progress === 1 ? "1" : "0";
+    };
+
+    const animate = (now) => {
+        transients = transients.filter(
+            ({ origin, start }) => origin + (now - start) / travelDuration < 1 + tailLength
+        );
+        const isActive = transients.length > 0 || now - flow.start < flowDuration;
+        if (!isActive) {
+            flow = { from: 0, to: 0, start: -flowDuration };
+        }
+        draw(now);
+        animationFrame = isActive ? window.requestAnimationFrame(animate) : 0;
+    };
+
+    const disturb = (origin) => {
+        const now = performance.now();
+        const phase = getFlow(now) % 1;
+        // Whole cycles bring the curve back to exactly the same resting shape.
+        flow = { from: phase, to: Math.ceil(phase) + flowCycles, start: now };
+        transients = [...transients.slice(-3), { origin, start: now, strength: 0.38 }];
+        progress = 1;
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    signal.querySelector(".signal-button").addEventListener("click", () => disturb(0));
+
+    signal.addEventListener("click", (event) => {
+        if (!event.target.closest(".signal-button")) {
+            const position = (event.clientX - signal.getBoundingClientRect().left) / signal.clientWidth;
+            disturb(Math.min(0.9, Math.max(0, position)));
+        }
+    });
+
+    window.addEventListener("resize", () => draw());
+
+    if (reduceMotion) {
+        draw();
+        return;
+    }
+
+    const introStart = performance.now();
+    const intro = (now) => {
+        const elapsed = Math.min(1, Math.max(0, (now - introStart) / introDuration));
+        progress = 1 - (1 - elapsed) ** 2;
+        draw(now);
+        animationFrame = elapsed < 1 ? window.requestAnimationFrame(intro) : 0;
+    };
+    intro(introStart);
+}
 
 function initScrollProgress() {
     const progress = document.getElementById("progress");

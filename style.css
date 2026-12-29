@@ -20,6 +20,7 @@
     --cyan: #00ffcc;
     --cyan-soft: #7cf5e2;
     --magenta: #ff00aa;
+    --magenta-soft: #ff5cc4;
     --white: #ffffff;
     --muted: rgba(255, 255, 255, 0.58);
     --faint: rgba(255, 255, 255, 0.12);
@@ -235,7 +236,70 @@ img {
 .hero-panel {
     min-height: calc(100vh - var(--header-offset) - 2rem);
     display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+}
+
+/* Damped signal under the hero, spanning the full page width */
+.signal {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    height: 170px;
+}
+
+.signal svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.signal-setpoint {
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-dasharray: 3 7;
+}
+
+.signal-trace {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.signal-dot {
+    fill: var(--magenta);
+}
+
+.signal-label {
+    position: absolute;
+    transform: translate(-100%, 14px);
+    color: var(--magenta-soft);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.signal-button {
+    position: absolute;
+    bottom: 0;
+    left: max(0.5rem, calc((100vw - 1120px) / 2));
+    padding: 0.6rem 0;
+    color: var(--cyan);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+}
+
+.signal-button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
 }
 
 .hero-panel::after,
@@ -459,6 +523,105 @@ li {
     transform: translateY(-3px);
     border-color: rgba(0, 255, 204, 0.28);
     box-shadow: 0 0 24px rgba(0, 255, 204, 0.08);
+}
+
+.card h3 {
+    color: var(--white);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.card h3 a {
+    color: var(--cyan);
+}
+
+.card h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.timeline {
+    margin-bottom: 1rem;
+    padding: 0.5rem 1.4rem 0.6rem;
+}
+
+.timeline:hover {
+    transform: none;
+}
+
+.lane {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    border-bottom: 1px solid var(--border);
+}
+
+.lane-name {
+    padding-top: 1.45rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.track {
+    position: relative;
+    height: 66px;
+    list-style: none;
+}
+
+.bar {
+    position: absolute;
+    bottom: 13px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(124, 245, 226, 0.42);
+}
+
+.bar > span:first-child {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.bar.is-end > span:first-child {
+    right: 0;
+    left: auto;
+}
+
+.bar.is-now {
+    background: var(--magenta);
+    box-shadow: 0 0 14px rgba(255, 0, 170, 0.5);
+}
+
+.bar.is-now > span:first-child {
+    color: var(--magenta-soft);
+    font-weight: 600;
+}
+
+.lane-years {
+    border: 0;
+}
+
+.lane-years .track {
+    height: 2rem;
+}
+
+.lane-years .track span {
+    position: absolute;
+    top: 0.4rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+}
+
+/* Roles already covered by the timeline get cards only where it is hidden */
+@media (min-width: 861px) {
+    .only-small {
+        display: none;
+    }
 }
 
 .card-tag {
@@ -712,6 +875,10 @@ li {
         --section-width: min(calc(100% - 1rem), 1120px);
     }
 
+    .timeline {
+        display: none;
+    }
+
     .site-header {
         top: 0.5rem;
         width: calc(100% - 1rem);
@@ -780,6 +947,10 @@ li {
     .section-panel {
         padding: 0.8rem 0;
         margin-bottom: 2.4rem;
+    }
+
+    .signal {
+        height: 150px;
     }
 
     h1 {

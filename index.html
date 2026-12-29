@@ -105,6 +105,23 @@
                     </div>
                 </aside>
             </div>
+
+            <div class="signal" id="signal">
+                <svg aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="signal-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+                            <stop offset="0%" stop-color="#00ffcc"/>
+                            <stop offset="55%" stop-color="#00ffcc"/>
+                            <stop offset="100%" stop-color="#ff00aa"/>
+                        </linearGradient>
+                    </defs>
+                    <line class="signal-setpoint"/>
+                    <path class="signal-trace" stroke="url(#signal-gradient)"/>
+                    <circle class="signal-dot" r="6"/>
+                </svg>
+                <span class="signal-label">Now at NNE</span>
+                <button class="signal-button" type="button">Disturb the signal</button>
+            </div>
         </section>
 
         <section class="section-panel" id="career" data-section="career">
@@ -119,6 +136,53 @@
 
                 <div class="career-group reveal s4">
                     <div class="tag">Career</div>
+                    <div class="card timeline">
+                        <div class="lane">
+                            <div class="lane-name">Automation</div>
+                            <ul class="track">
+                                <li class="bar" style="left: 82.7%; width: 13.0%;"><span>Tipatek</span><span class="sr-only">, 2025 to 2026</span></li>
+                                <li class="bar is-now is-end" style="left: 96.2%; width: 3.8%;"><span>NNE</span><span class="sr-only">, 2026 to now</span></li>
+                            </ul>
+                        </div>
+                        <div class="lane">
+                            <div class="lane-name">Production</div>
+                            <ul class="track">
+                                <li class="bar" style="left: 58.3%; width: 24.4%;"><span>Novo Nordisk</span><span class="sr-only">, 2022 to 2025</span></li>
+                            </ul>
+                        </div>
+                        <div class="lane">
+                            <div class="lane-name">Software</div>
+                            <ul class="track">
+                                <li class="bar" style="left: 14.3%; width: 8.6%;"><span>Level 3 Technologies</span><span class="sr-only">, 2017 to 2018</span></li>
+                                <li class="bar" style="left: 43.4%; width: 14.2%;"><span>Freelance architect</span><span class="sr-only">, 2021 to 2022</span></li>
+                            </ul>
+                        </div>
+                        <div class="lane">
+                            <div class="lane-name">Studies</div>
+                            <ul class="track">
+                                <li class="bar" style="left: 2.5%; width: 32.2%;"><span>Computer Science, SDU</span><span class="sr-only">, 2016 to 2020</span></li>
+                                <li class="bar" style="left: 58.3%; width: 22.8%;"><span>Processkolen</span><span class="sr-only">, 2022 to 2025</span></li>
+                                <li class="bar is-end" style="left: 81.5%; width: 18.5%;"><span>Marine Engineering, SIMAC</span><span class="sr-only">, 2025 to now</span></li>
+                            </ul>
+                        </div>
+                        <div class="lane">
+                            <div class="lane-name">Sport</div>
+                            <ul class="track">
+                                <li class="bar" style="left: 5.7%; width: 37.7%;"><span>800m, Team Danmark</span><span class="sr-only">, 2017 to 2020</span></li>
+                                <li class="bar" style="left: 52.8%; width: 37.7%;"><span>Cycling, BHS-PL Beton</span><span class="sr-only">, 2022 to 2025</span></li>
+                            </ul>
+                        </div>
+                        <div class="lane lane-years" aria-hidden="true">
+                            <div class="lane-name"></div>
+                            <div class="track">
+                                <span style="left: 5.7%;">2017</span>
+                                <span style="left: 24.5%;">2019</span>
+                                <span style="left: 43.4%;">2021</span>
+                                <span style="left: 62.3%;">2023</span>
+                                <span style="left: 81.1%;">2025</span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="card-grid cols-3">
                         <article class="card">
                             <span class="card-tag">2026 — now</span>
@@ -135,12 +199,12 @@
                             <h3>Novo Nordisk</h3>
                             <p>Process optimization and IT projects with a strong bias toward dependable operation.</p>
                         </article>
-                        <article class="card">
+                        <article class="card only-small">
                             <span class="card-tag">2021 — 2022</span>
                             <h3>Freelance Software Architect</h3>
                             <p>Hands-on software work with architecture decisions that had to stay readable.</p>
                         </article>
-                        <article class="card">
+                        <article class="card only-small">
                             <span class="card-tag">2017 — 2020</span>
                             <h3>Elite Athlete</h3>
                             <p>Adidas and Team Danmark. High-performance structure, pacing and execution under load.</p>
@@ -346,5 +410,9 @@
             </div>
         </section>
     </main>
+
+    <a class="floating-home-link" href="https://hojfrekvens.xyz" aria-label="Go to the Høj Frekvens main site">
+        <span class="floating-home-link-label">Høj Frekvens</span>
+    </a>
 </body>
 </html>
